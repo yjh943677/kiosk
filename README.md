@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧓 스마트 키오스크 트레이너 (Adaptive Kiosk Trainer)
 
-## Getting Started
+> "실제 상황처럼 연습하고, 멈칫하는 순간을 도와주는 키오스크 학습 서비스"
 
-First, run the development server:
+노년층 및 디지털 취약계층의 키오스크 사용 장벽을 **미션 기반 학습 + 행동 인식형 UI**로 해결하는 UX 중심 MVP 서비스입니다.
+
+<br>
+
+## 🚨 문제 정의 (Problem)
+
+단순히 "키오스크가 어렵다"는 문제가 아닙니다.
+키오스크를 사용하는 많은 사용자(특히 노년층·디지털 취약계층)가 겪는 핵심 문제는 다음과 같습니다.
+
+**인지 부하 문제 (UI 복잡성)**
+메뉴·옵션·결제 단계가 한 화면에 몰려 있어 무엇을 먼저 눌러야 할지 판단하기 어렵습니다.
+
+**실수에 대한 두려움 (심리적 장벽)**
+잘못 누르면 되돌리기 어렵다는 인식 때문에 버튼 앞에서 멈칫하거나, 아예 사용을 포기하는 경우가 많습니다.
+
+**개인별 취약 지점이 다름 (일률적 UI의 한계)**
+어떤 사용자는 '메뉴 선택'에서, 어떤 사용자는 '옵션/결제' 단계에서 특히 어려움을 겪지만,
+기존 키오스크 연습 서비스는 이러한 차이를 고려하지 않고 동일한 UI를 제공합니다.
+
+<br>
+
+## 💡 해결 방안 (Solution)
+
+> "미션 기반 키오스크 연습 + 멈칫(헤지테이션) 감지형 적응 UI"
+
+실제 주문 상황을 반영한 **미션(목표 기반 시나리오)**을 제공하고,
+사용자의 행동 로그(체류 시간, 뒤로가기, 미스클릭 등)를 분석해
+사용자가 멈칫하는 순간 UI를 자동으로 보조합니다.
+
+- 단순 튜토리얼이 아닌 **목표 달성형 학습**
+- '어디서 막히는지'를 **시스템이 먼저 인지**
+- 필요한 순간에만 **UI 난이도 완화** (배너/버튼 강조/확대)
+
+<br>
+
+## ✨ 핵심 기능 (Core Features)
+
+### 1️⃣ 미션 기반 키오스크 연습
+
+- 실제 상황을 반영한 목표형 미션 제공
+  - 예: "아이스 아메리카노 M 사이즈로 결제하기"
+  - 예: "불고기버거 세트 주문 후 결제하기"
+- 카페 / 음식점(패스트푸드) 두 가지 도메인 제공
+- 미션 성공/실패 자동 판정 및 결과 피드백
+
+### 2️⃣ 멈칫(헤지테이션) 감지 & 적응형 UI
+
+행동 로그 기반 멈칫 감지
+
+- 특정 단계에서 장시간 무행동
+- 뒤로가기 반복
+- 주요 버튼 외 영역 미스클릭 반복
+
+멈칫 발생 시:
+
+- 다음 단계 안내 배너 표시
+- 주요 CTA 버튼 강조
+- 버튼 크기 확대
+
+→ 사용자의 다음 행동을 자연스럽게 유도
+
+### 3️⃣ 난이도 & 접근성 설정
+
+- **난이도 조절**: Beginner / Intermediate / Advanced
+  - 힌트 제공 방식 및 멈칫 감지 임계값 차등 적용
+- **접근성 옵션**:
+  - 글자 크기 확대
+  - 고대비 모드
+  - (선택) 음성 안내 (Web Speech API, 외부 키 사용 없음)
+
+### 4️⃣ 학습 결과 리포트
+
+미션 완료 후:
+
+- 성공/실패 여부
+- 총 소요 시간
+- 멈칫이 가장 많이 발생한 단계
+- 미스클릭/뒤로가기 횟수
+- 사용자에게 취약 단계에 대한 피드백 제공
+
+<br>
+
+## 🛠 기술 스택 (Tech Stack)
+
+| 분류 | 기술 |
+|------|------|
+| Frontend | Next.js (App Router), TypeScript |
+| Styling | Tailwind CSS |
+| State Management | React Context + useReducer |
+| Data | Local JSON/TypeScript 객체 (외부 API 및 API Key 사용 없음) |
+| Accessibility | Web Speech API (선택), 고대비 모드, 텍스트 스케일 |
+| Tool | Cursor AI (설계 및 구현 생산성 향상) |
+
+<br>
+
+## 🚀 프로젝트 실행 방법 (How to run)
 
 ```bash
+# 1. 저장소 클론
+git clone https://github.com/your-repo/adaptive-kiosk-trainer.git
+
+# 2. 패키지 설치
+npm install
+
+# 3. 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+외부 API Key 없이 로컬 환경에서 바로 실행 가능합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<br>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 프로젝트 구조
 
-## Learn More
+```
+src/
+├── app/
+│   ├── page.tsx                    # 홈 (카페/음식점 선택)
+│   └── practice/[domain]/page.tsx  # 미션 선택 및 키오스크 연습 화면
+├── components/
+│   ├── practice/
+│   │   ├── MissionPicker.tsx       # 미션 선택 UI
+│   │   ├── KioskShell.tsx          # 상단/하단 레이아웃 & 배너
+│   │   └── steps/                  # 키오스크 단계별 화면
+│   ├── settings/                   # 난이도/접근성 설정 패널
+│   └── ui/                         # BigButton, CardButton 등 공통 UI
+├── domain/
+│   ├── cafe.ts                     # 카페 메뉴 데이터
+│   └── restaurant.ts               # 음식점 메뉴 데이터
+├── missions/
+│   ├── cafe.ts                     # 카페 미션 정의
+│   └── restaurant.ts               # 음식점 미션 정의
+├── engine/
+│   ├── hesitation.ts               # 멈칫 감지 로직
+│   ├── missionRules.ts             # 미션 성공 판정 엔진
+│   └── analytics.ts                # 행동 로그 분석/리포트
+└── state/
+    ├── KioskProvider.tsx           # 키오스크 상태 관리
+    ├── SettingsProvider.tsx        # 난이도/접근성 설정 상태
+    └── reducers.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+<br>
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧠 프로젝트 의의
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+본 프로젝트는 키오스크 사용의 어려움을 단순 UX 문제가 아닌
+**사용자 행동 데이터 기반의 관찰 → 분석 → 적응형 UI 설계 문제**로 정의하고,
+이를 실제 동작하는 학습 서비스로 구현한 UX 중심 프로젝트입니다.

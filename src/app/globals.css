@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+/* ─── 기본 변수 ────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8f9fa;
+  --foreground: #1a1a1a;
+  --base-font-size: 18px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+  font-size: var(--base-font-size);
+  line-height: 1.6;
+}
+
+/* ─── 노년층 친화: 최소 터치 타겟 ─────────────────────────────────────────── */
+button, a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ─── 포커스 링 ────────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ─── 글자 크기 스케일 ─────────────────────────────────────────────────────── */
+/* html에 class를 붙여 전체 rem 기준을 변경 */
+html.text-scale-md {
+  font-size: 16px; /* Tailwind 기본 = 1rem */
+}
+html.text-scale-lg {
+  font-size: 19px; /* ~119% */
+}
+html.text-scale-xl {
+  font-size: 22px; /* ~137% */
+}
+
+/* ─── 흔들림 애니메이션 (잘못된 선택 피드백) ──────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(6px); }
+  45%       { transform: translateX(-5px); }
+  60%       { transform: translateX(5px); }
+  75%       { transform: translateX(-3px); }
+  90%       { transform: translateX(3px); }
+}
+
+.animate-shake {
+  animation: shake 0.45s ease-in-out;
+}
+
+/* ─── 고대비 모드 ──────────────────────────────────────────────────────────── */
+html.high-contrast {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+html.high-contrast body {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* 고대비: 배경 회색 계열을 흰색으로 */
+html.high-contrast .bg-gray-50 {
+  background-color: #ffffff !important;
+}
+html.high-contrast .bg-gray-100 {
+  background-color: #f0f0f0 !important;
+}
+
+/* 고대비: 텍스트 회색 계열을 검정으로 */
+html.high-contrast .text-gray-400,
+html.high-contrast .text-gray-500,
+html.high-contrast .text-gray-600 {
+  color: #333333 !important;
+}
+
+/* 고대비: 포커스 링 강화 */
+html.high-contrast *:focus-visible {
+  outline: 4px solid #000000;
+  outline-offset: 3px;
+}
+
+/* 고대비: 배너 */
+html.high-contrast .bg-yellow-50 {
+  background-color: #fffde7 !important;
+  border-color: #000000 !important;
+}
+html.high-contrast .text-yellow-900 {
+  color: #000000 !important;
 }
